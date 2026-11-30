@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clube FonoAfasia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Materiais terapêuticos para afasia, prontos para imprimir e aplicar. 7 materiais na biblioteca e um novo todo dia 1º.">
+<meta property="og:title" content="Clube FonoAfasia">
+<meta property="og:description" content="Materiais de afasia prontos para a sua próxima sessão. Imprima, recorte e aplique.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta name="theme-color" content="#F6F2EC">
+<link rel="icon" href="img/logo-p.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: uma coluna para o celular, faixas de papel e aquarela; capas dos PDFs como protagonistas, carrosséis no estilo do Instagram. Só links e botões têm forma de botão. */
+:root{
+  --paper:#F6F2EC;      /* fundo dos posts do perfil */
+  --sheet:#FFFFFF;      /* folha A4 */
+  --ink:#26304A;        /* texto */
+  --muted:#5C6478;
+  --green:#006652;      /* verde da marca, títulos */
+  --teal:#0F8277;       /* botões */
+  --plum:#A32062;       /* destaque */
+  --mint:#E5F4EF;
+  --mint-line:#B9DDD2;
+  --line:#E4DED5;
+  --display:'Fira Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --body:'Fira Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+  --gutter-l:max(18px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(18px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+a:focus-visible,summary:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:12px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;color:var(--ink)}
+h2{font-size:clamp(28px,7.2vw,42px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.band{padding-block:56px}
+.band-white{background:var(--sheet)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+.hand{font-family:var(--hand);font-weight:600;color:var(--plum);font-size:24px;line-height:1}
+.lead{font-size:18px;color:var(--muted);max-width:34ch}
+.sec-head{display:grid;gap:10px;margin-bottom:26px}
+
+/* Botões (só o que é clicável tem forma de botão) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;font-family:var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--teal);color:#fff}
+.btn-soft{background:var(--sheet);color:var(--green);border:2px solid var(--teal)}
+.btn-plum{background:var(--plum);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Lista com marcas de verificação (texto, não botão) */
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0;list-style:none;font-size:15px;font-weight:600;color:var(--green)}
+.checks li{display:flex;align-items:center;gap:6px}
+.checks li::before,.perks li::before{content:"";flex:none;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23006652' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Instagram */
+.ig{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.ig svg{flex:none}
+.ig-round{width:42px;height:42px;justify-content:center;border-radius:50%;color:var(--plum)}
+
+/* Barra do topo */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;min-width:0}
+.brand img{width:40px;height:40px;object-fit:contain}
+.top-actions{display:flex;align-items:center;gap:4px}
+.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding-block:36px 52px}
+.blob{position:absolute;pointer-events:none;z-index:0}
+.blob-pink{width:min(420px,95vw);top:-90px;right:-120px;opacity:.45}
+.blob-green{width:min(380px,90vw);bottom:-130px;left:-140px;opacity:.5}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:34px;align-items:center}
+.hero h1{font-size:clamp(36px,10vw,62px);font-weight:800;letter-spacing:-.02em;color:var(--green)}
+.hero h1 em{font-style:normal;color:var(--plum)}
+.hero-text{display:grid;gap:18px}
+.fan{position:relative;height:300px;max-width:420px;width:100%;margin-inline:auto}
+.fan .cover{position:absolute;width:47%;top:20px;box-shadow:0 18px 40px -16px rgba(38,48,74,.45)}
+.fan .c1{left:2%;transform:rotate(-9deg)}
+.fan .c2{left:26.5%;top:0;z-index:2}
+.fan .c3{right:2%;transform:rotate(8deg)}
+.fan .note{position:absolute;right:-4px;bottom:-6px;z-index:3;transform:rotate(-4deg);text-align:right}
+
+.cover{aspect-ratio:233/330;width:100%;max-width:100%;object-fit:cover;border-radius:6px;background:var(--sheet)}
+
+/* Como funciona */
+.steps{display:grid;gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:6px 0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--green);font-weight:800;font-size:20px}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--muted);font-size:15px}
+
+/* Carrossel */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,250px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gutter-r) 18px var(--gutter-l);margin-inline:calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail>*{scroll-snap-align:start;min-width:0}
+.swipe{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:4px}
+.mat{display:grid;gap:8px;align-content:start}
+.mat .cover{box-shadow:0 12px 26px -14px rgba(38,48,74,.5);border:1px solid var(--line);margin-bottom:6px}
+.mat .code{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.mat h3{color:var(--c,var(--green))}
+.mat p{font-size:15px;color:var(--muted)}
+.mat .works{font-size:14px;color:var(--ink)}
+.mat .works b{color:var(--c,var(--green));font-weight:700}
+
+/* Por dentro (posts quadrados) */
+.inside{grid-auto-columns:min(84%,340px)}
+.inside figure{margin:0;display:grid;gap:8px}
+.inside img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.inside figcaption{font-size:14px;color:var(--muted)}
+.included{margin-top:22px}
+
+/* Todo dia 1 */
+.month{display:grid;gap:16px}
+.mcard{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:14px}
+.mcard .cover{width:96px;border:1px solid var(--line)}
+.mcard .date{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+.mcard p{font-size:15px;color:var(--muted);margin-top:4px}
+.perks{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.perks li::before{margin-top:3px}
+
+/* Planos */
+.plans{display:grid;gap:16px}
+.plan{position:relative;display:grid;gap:8px;background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:24px 22px}
+.plan.best{border:2px solid var(--teal);box-shadow:0 18px 40px -22px rgba(15,130,119,.6)}
+.plan .badge{position:absolute;top:-12px;left:22px;background:var(--paper);color:var(--plum);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px}
+.plan h3{font-size:18px;color:var(--muted);font-weight:600}
+.price{font-size:40px;font-weight:800;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.price small{font-size:16px;font-weight:500;color:var(--muted)}
+.plan .eq{font-weight:700;color:var(--green);font-size:15px}
+.plan .fine{font-size:14px;color:var(--muted)}
+.plan .btn{margin-top:10px;width:100%}
+.trust{display:grid;gap:14px;margin-top:24px}
+.trust p{font-size:15px;color:var(--muted);padding-left:14px;border-left:3px solid var(--mint-line)}
+.trust p.f{border-left-color:color-mix(in srgb,var(--plum) 45%,var(--sheet))}
+.trust b{display:block;font-size:16px;color:var(--ink)}
+.pay{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* Para quem é */
+.who{display:grid;gap:16px}
+.who article{display:grid;gap:10px;border-radius:22px;padding:22px;background:var(--sheet);border:1px solid var(--line)}
+.who .tag{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.who .fam .tag{color:var(--plum)}
+.who p{color:var(--muted)}
+.who .btn{justify-self:start;min-height:46px;font-size:15px}
+
+/* Autora */
+.author{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin-top:28px}
+.author img{width:72px;height:72px;object-fit:contain;border-radius:50%;background:var(--sheet);border:1px solid var(--line);padding:6px}
+.author p{color:var(--muted);font-size:15px}
+.author b{color:var(--ink);font-size:17px}
+
+/* Material gratuito com formulário */
+.free{position:relative;overflow:hidden}
+.free .wrap{position:relative;z-index:1;display:grid;gap:26px;align-items:start}
+.free-head{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.free-head .cover{width:110px;border:1px solid var(--line);box-shadow:0 12px 26px -14px rgba(38,48,74,.5)}
+.free-head p{color:var(--muted);font-size:15px;margin-top:6px}
+form{display:grid;gap:14px;background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:22px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=email],select{width:100%;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-weight:400;color:var(--ink);background:var(--sheet)}
+input[type=text]:focus,input[type=email]:focus,select:focus{border-color:var(--teal);outline:none}
+.consent{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-weight:400;font-size:14px;color:var(--muted)}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+.hidden-field{position:absolute;left:-9999px}
+form .btn{width:100%}
+
+/* Perguntas */
+.faq{display:grid;gap:10px;max-width:720px}
+.faq details{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:16px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:20px;font-weight:600;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 16px;color:var(--muted);font-size:15.5px}
+
+.final .wrap{display:grid;gap:22px}
+
+footer{background:var(--ink);color:#DDE2EC;font-size:14px}
+footer .wrap{display:grid;gap:12px;padding-block:34px calc(34px + env(safe-area-inset-bottom,0px))}
+footer a{color:#fff}
+footer .small{color:#AEB6C7;font-size:13px}
+
+@media (min-width:760px){
+  .band{padding-block:80px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr}
+  .fan{height:380px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{grid-template-columns:1fr;align-items:start}
+  .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .plan{align-content:start}
+  .who{grid-template-columns:1.3fr 1fr}
+  .trust{grid-template-columns:1fr 1fr}
+  .month{grid-template-columns:1fr 1fr}
+  .rail{grid-auto-columns:220px}
+  .inside{grid-auto-columns:320px}
+  .free .wrap{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.faq summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo-p.png" alt="" width="40" height="40">Clube FonoAfasia</a>
+    <div class="top-actions">
+      <a class="ig ig-round" href="https://www.instagram.com/neurociencia_fonoafasia/" target="_blank" rel="noopener" aria-label="Instagram @neurociencia_fonoafasia">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="btn btn-main" href="#planos">Assinar</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <img class="blob blob-pink" src="img/wc_pink-p.png" alt="">
+  <img class="blob blob-green" src="img/wc_green-p.png" alt="">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="kicker">Materiais para afasia</div>
+      <h1>Sua próxima sessão de afasia <em>já pronta</em> para imprimir.</h1>
+      <p class="lead">7 materiais na biblioteca e 1 novo todo dia 1º. Cada um com orientação clínica, gabarito e folha de registro.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="#planos">Quero assinar</a>
+        <a class="btn btn-soft" href="#gratis">Baixar material grátis</a>
+      </div>
+      <ul class="checks" aria-label="O que vem em cada material">
+        <li>Orientação clínica</li><li>Gabarito</li><li>Folha de registro</li><li>3 níveis</li>
+      </ul>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img class="cover c1" src="img/capa-fa002.jpg" alt="">
+      <img class="cover c2" src="img/capa-fa001.jpg" alt="">
+      <img class="cover c3" src="img/capa-fa003.jpg" alt="">
+      <div class="note hand">imprima, recorte<br>e aplique!</div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white" aria-labelledby="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Como funciona</div>
+      <h2 id="como">Do celular para a mesa da sessão</h2>
+    </div>
+    <ol class="steps">
+      <li><div><b>Assine o clube</b><span>Pagamento por Pix, cartão ou boleto, na Kiwify.</span></div></li>
+      <li><div><b>Baixe na área de membros</b><span>O acesso chega no seu e-mail logo após o pagamento.</span></div></li>
+      <li><div><b>Imprima e aplique</b><span>PDF em A4, com orientação na página 2 e registro no final.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="biblioteca">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">A biblioteca</div>
+      <h2 id="biblioteca">7 materiais liberados no primeiro dia</h2>
+      <p class="lead">Deslize para conhecer cada um.</p>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Materiais da biblioteca">
+      <article class="mat" style="--c:#A32062">
+        <img class="cover" src="img/capa-fa001.jpg" alt="Capa do FA-001 Pareando as Formas" loading="lazy">
+        <div class="code">FA-001 · 12 páginas</div>
+        <h3>Pareando as Formas</h3>
+        <p>Cartões-modelo e formas para recortar, em 6 níveis de dificuldade.</p>
+        <p class="works"><b>Trabalha:</b> memória operacional, sequência, percepção visual</p>
+      </article>
+      <article class="mat" style="--c:#2A8585">
+        <img class="cover" src="img/capa-fa002.jpg" alt="Capa do FA-002 Categorizando" loading="lazy">
+        <div class="code">FA-002 · 14 páginas</div>
+        <h3>Categorizando</h3>
+        <p>150 imagens em 13 categorias para agrupar e nomear.</p>
+        <p class="works"><b>Trabalha:</b> semântico-lexical, nomeação</p>
+      </article>
+      <article class="mat" style="--c:#3F4C8F">
+        <img class="cover" src="img/capa-fa003.jpg" alt="Capa do FA-003 Figuras de Ação" loading="lazy">
+        <div class="code">FA-003 · 20 páginas</div>
+        <h3>Figuras de Ação</h3>
+        <p>30 fotos de ações do dia a dia para formar frases.</p>
+        <p class="works"><b>Trabalha:</b> morfossintaxe, discurso</p>
+      </article>
+      <article class="mat" style="--c:#B03A6A">
+        <img class="cover" src="img/capa-fa004.jpg" alt="Capa do FA-004 Lacunas Musicais" loading="lazy">
+        <div class="code">FA-004 · 26 páginas</div>
+        <h3>Lacunas Musicais</h3>
+        <p>16 canções populares para completar, cantar e conversar.</p>
+        <p class="works"><b>Trabalha:</b> acesso lexical, escrita</p>
+      </article>
+      <article class="mat" style="--c:#1F7A4D">
+        <img class="cover" src="img/capa-fa005.jpg" alt="Capa do FA-005 Conversação no dia a dia" loading="lazy">
+        <div class="code">FA-005 · 9 páginas</div>
+        <h3>Conversação no dia a dia</h3>
+        <p>Fichas de conversa e narrativa, com versão de apoio e de desafio.</p>
+        <p class="works"><b>Trabalha:</b> discurso narrativo, estratégias de comunicação</p>
+      </article>
+      <article class="mat" style="--c:#B5541C">
+        <img class="cover" src="img/capa-fa006.jpg" alt="Capa do FA-006 Raciocínio e Opinião" loading="lazy">
+        <div class="code">FA-006 · 9 páginas</div>
+        <h3>Raciocínio e Opinião</h3>
+        <p>24 situações para resolver, achar contradições e opinar.</p>
+        <p class="works"><b>Trabalha:</b> inferência, argumentação</p>
+      </article>
+      <article class="mat" style="--c:#2C6FA0">
+        <img class="cover" src="img/capa-fa007.jpg" alt="Capa do FA-007 Como eu faço?" loading="lazy">
+        <div class="code">FA-007 · 11 páginas</div>
+        <h3>Como eu faço?</h3>
+        <p>12 tarefas do dia a dia contadas em sequência, com 24 cartões.</p>
+        <p class="works"><b>Trabalha:</b> evocação, organização temporal</p>
+      </article>
+    </div>
+    <div class="swipe" aria-hidden="true">
+      <svg width="34" height="12" viewBox="0 0 34 12"><path d="M1 6h30M26 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      arraste para o lado
+    </div>
+  </div>
+</section>
+
+<section class="band band-white" aria-labelledby="dentro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Por dentro</div>
+      <h2 id="dentro">O mesmo padrão em todos os materiais</h2>
+    </div>
+    <div class="rail inside" tabindex="0" aria-label="Páginas de exemplo">
+      <figure><img src="img/previa-2-orientacoes.jpg" alt="Página de orientações clínicas do Categorizando, com objetivo, o que trabalha e sugestões de aplicação" loading="lazy"><figcaption>Página 2: objetivo, como aplicar e adaptações.</figcaption></figure>
+      <figure><img src="img/previa-3-pagina.jpg" alt="Página de cartões ilustrados do Categorizando, com frutas e transportes numerados" loading="lazy"><figcaption>Cartões ilustrados e numerados.</figcaption></figure>
+      <figure><img src="img/previa-4-recortes.jpg" alt="Folha de formas coloridas para recortar do Pareando as Formas" loading="lazy"><figcaption>Folhas para recortar e plastificar.</figcaption></figure>
+    </div>
+    <ul class="checks included" aria-label="O que vem em cada material">
+      <li>Capa e orientação clínica</li><li>Guia do terapeuta e gabarito</li><li>Folha de registro</li><li>Letra grande nos novos</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="mes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Todo dia 1º</div>
+      <h2 id="mes">Um material novo por mês, com mini bônus</h2>
+    </div>
+    <div class="month">
+      <div class="mcard">
+        <img class="cover" src="img/capa-fa008.jpg" alt="Capa do FA-008 Frases em Desordem" loading="lazy">
+        <div><div class="date">1º de dezembro</div><h3>Frases em Desordem</h3><p>34 frases em 3 níveis para ordenar, ler e escrever.</p></div>
+      </div>
+      <div class="mcard">
+        <img class="cover" src="img/capa-fa009.jpg" alt="Capa do FA-009 Leitura de Palavras e Figuras" loading="lazy">
+        <div><div class="date">1º de janeiro</div><h3>Leitura de Palavras e Figuras</h3><p>44 fotos e palavras para ler, escolher e escrever, em 3 níveis.</p></div>
+      </div>
+    </div>
+    <ul class="perks">
+      <li>Você recebe um e-mail no dia em que o material entra na área de membros.</li>
+      <li>Cada material novo traz um mini recurso bônus, de aplicação rápida.</li>
+      <li>A escrita pode ser à mão, no computador, no tablet ou no celular.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-white" id="planos" aria-labelledby="planos-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Planos</div>
+      <h2 id="planos-t">Escolha como prefere pagar</h2>
+      <p class="lead">O acesso é o mesmo nos três: toda a biblioteca e o material novo de cada mês.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Mensal</h3>
+        <div class="price">R$ 39,90<small> /mês</small></div>
+        <p class="fine">Cobrança todo mês. Cancele quando quiser.</p>
+        <a class="btn btn-main" href="https://pay.kiwify.com.br/f940z2f" target="_blank" rel="noopener">Assinar o mensal</a>
+      </div>
+      <div class="plan">
+        <h3>Trimestral</h3>
+        <div class="price">R$ 99,90<small> /3 meses</small></div>
+        <p class="eq">Sai por R$ 33,30 por mês</p>
+        <p class="fine">Cobrança a cada 3 meses.</p>
+        <a class="btn btn-main" href="https://pay.kiwify.com.br/9IBKMaO" target="_blank" rel="noopener">Assinar o trimestral</a>
+      </div>
+      <div class="plan best">
+        <span class="badge">Melhor preço</span>
+        <h3>Anual</h3>
+        <div class="price">R$ 349,00<small> /ano</small></div>
+        <p class="eq">Sai por R$ 29,08 por mês à vista</p>
+        <p class="fine">Ou em até 12x no cartão, com juros do parcelamento.</p>
+        <a class="btn btn-plum" href="https://pay.kiwify.com.br/IO6tb0q" target="_blank" rel="noopener">Assinar o anual</a>
+      </div>
+    </div>
+    <div class="trust">
+      <p class="f"><b>Oferta de fundador</b>As primeiras 100 assinaturas mantêm o preço de lançamento enquanto a assinatura estiver ativa.</p>
+      <p><b>Garantia de 7 dias</b>Se não fizer sentido para você, peça o reembolso em até 7 dias após a compra.</p>
+    </div>
+    <p class="pay">Pagamento seguro pela Kiwify, por Pix, cartão ou boleto. A assinatura renova até você cancelar.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="quem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Para quem é</div>
+      <h2 id="quem">Feito para quem atende afasia</h2>
+    </div>
+    <div class="who">
+      <article>
+        <div class="tag">Profissionais</div>
+        <h3>Fonoaudiólogos e equipe de neurorreabilitação</h3>
+        <p>Para quem atende pessoas com afasia e quer chegar à sessão com o recurso pronto, sem passar a noite montando cartões.</p>
+      </article>
+      <article class="fam">
+        <div class="tag">Família</div>
+        <h3>Familiares de pessoas com afasia</h3>
+        <p>Comece pelo material gratuito e use as atividades com a orientação do fonoaudiólogo que acompanha a pessoa.</p>
+        <a class="btn btn-soft" href="#gratis">Baixar material grátis</a>
+      </article>
+    </div>
+    <div class="author">
+      <img src="img/logo-p.png" alt="Logo FonoAfasia Neurociências">
+      <p><b>Fernanda Pires</b><br>Fonoaudióloga, CRFa 1-15543. Materiais criados a partir da prática clínica com pessoas com afasia.<br>
+        <a class="ig" href="https://www.instagram.com/neurociencia_fonoafasia/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>@neurociencia_fonoafasia</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white free" id="gratis" aria-labelledby="gratis-t">
+  <img class="blob blob-pink" src="img/wc_pink-p.png" alt="" loading="lazy" style="top:auto;bottom:-160px;right:-170px;opacity:.35">
+  <div class="wrap">
+    <div>
+      <div class="sec-head">
+        <div class="kicker">Material gratuito</div>
+        <h2 id="gratis-t">Conheça o padrão do clube de graça</h2>
+      </div>
+      <div class="free-head">
+        <img class="cover" src="img/capa-gratuito.jpg" alt="Capa do material gratuito Números, Horas e Dinheiro" loading="lazy">
+        <div>
+          <h3>Números, Horas e Dinheiro</h3>
+          <p>19 páginas: tabela de 1 a 100, relógios, notas para recortar e guia com gabarito.</p>
+        </div>
+      </div>
+    </div>
+    <div class="btns" style="align-self:center">
+      <a class="btn btn-main" href="https://drive.google.com/file/d/1uJth9NA8pKH6XW2cjxJvZ23fkgwkeQIN/view?usp=drivesdk" target="_blank" rel="noopener">Baixar o material grátis</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Dúvidas</div>
+      <h2 id="faq-t">Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Como recebo o acesso?</summary><p>Logo após a confirmação do pagamento, você recebe por e-mail o acesso à área de membros da Kiwify. Lá você baixa os PDFs.</p></details>
+      <details><summary>Vejo todos os materiais assim que assino?</summary><p>Sim. Os 7 materiais da biblioteca ficam disponíveis no primeiro dia, e o material novo de cada mês entra no dia 1º.</p></details>
+      <details><summary>Preciso imprimir?</summary><p>Sim. São PDFs em A4 para imprimir na escala 100%. Para os cartões, papel de 120 a 180 g/m² e plastificação deixam o material mais durável.</p></details>
+      <details><summary>Serve para qualquer paciente?</summary><p>São recursos de apoio à prática profissional. A escolha dos estímulos e do nível considera a avaliação e os objetivos de cada pessoa.</p></details>
+      <details><summary>Posso compartilhar os arquivos?</summary><p>Não. A licença é individual, para o uso clínico de quem assina. Veja os <a href="termos.html">termos de uso</a>.</p></details>
+      <details><summary>Como cancelo?</summary><p>Pela própria Kiwify ou pelo e-mail fonofernandapires@gmail.com. O acesso continua até o fim do período pago.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white final" aria-labelledby="fim">
+  <div class="wrap">
+    <h2 id="fim">Leve a próxima sessão pronta.</h2>
+    <div class="btns"><a class="btn btn-main" href="#planos">Ver os planos</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Clube FonoAfasia</b> · Fernanda Pires, fonoaudióloga, CRFa 1-15543</p>
+    <p><a class="ig" href="https://www.instagram.com/neurociencia_fonoafasia/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>@neurociencia_fonoafasia</a></p>
+    <p><a href="termos.html">Termos e privacidade</a> · fonofernandapires@gmail.com</p>
+    <p class="small">Material de apoio à prática profissional. Não substitui avaliação, diagnóstico nem acompanhamento fonoaudiológico. Os resultados dependem de cada pessoa e não são garantidos.</p>
+  </div>
+</footer>
+</body>
+</html>

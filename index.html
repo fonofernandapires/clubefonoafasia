@@ -112,7 +112,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(45%,250px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gutter-r) 18px var(--gutter-l);margin-inline:calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .rail>*{scroll-snap-align:start;min-width:0}
 .rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail{scroll-padding-inline:var(--gutter-l) var(--gutter-r)}
 .carousel{position:relative}
+.carousel.static .arrow{display:none}
 .arrow{position:absolute;top:var(--ay,40%);transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(38,48,74,.45);padding:0}
 .arrow:hover{background:#fff;color:var(--green)}
 .arrow:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -513,14 +515,27 @@ footer .small{color:#AEB6C7;font-size:13px}
   document.querySelectorAll('.rail').forEach(function(rail){
     var box = document.createElement('div'); box.className = 'carousel';
     rail.parentNode.insertBefore(box, rail); box.appendChild(rail);
-    var items = rail.children, pausedUntil = 0, hover = false, visible = false;
+    var items = rail.children, pausedUntil = 0, hover = false, visible = false, touching = false, timer = null;
+    [].forEach.call(items, function(el, k){ el.dataset.i = k; });
     var step = function(){ return items[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0); };
-    var atEnd = function(){ return rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8; };
-    var go = function(d){
-      if (d > 0 && atEnd()) rail.scrollTo({left:0, behavior:'smooth'});
-      else if (d < 0 && rail.scrollLeft < 8) rail.scrollTo({left:rail.scrollWidth, behavior:'smooth'});
-      else rail.scrollBy({left:d * step(), behavior:'smooth'});
+    var scrollable = function(){ return rail.scrollWidth > rail.clientWidth + 8; };
+    /* qual item está alinhado à esquerda agora */
+    var current = function(){
+      var edge = rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0), best = 0, bd = 1e9;
+      for (var k = 0; k < items.length; k++){ var d = Math.abs(items[k].getBoundingClientRect().left - edge); if (d < bd){ bd = d; best = k; } }
+      return best;
     };
+    /* muda a ordem dos itens sem a pessoa perceber: o item visível fica no mesmo lugar */
+    var keep = function(el, change){ var before = el.getBoundingClientRect().left; change(); rail.scrollLeft += el.getBoundingClientRect().left - before; };
+    /* contínuo: depois de cada passagem, o que saiu pela esquerda vai para o fim da fila */
+    var settle = function(){
+      if (touching || !scrollable()) return;
+      var n = current(), el = items[n];
+      if (n > 1) keep(el, function(){ for (var k = 0; k < n - 1; k++) rail.appendChild(rail.firstElementChild); });
+      else if (n < 1) keep(el, function(){ rail.insertBefore(rail.lastElementChild, rail.firstElementChild); });
+      mark();
+    };
+    var go = function(d){ if (!scrollable()) return; settle(); rail.scrollBy({left:d * step(), behavior:'smooth'}); };
     var hold = function(){ pausedUntil = Date.now() + 8000; };
     [-1, 1].forEach(function(d){
       var b = document.createElement('button');
@@ -534,21 +549,25 @@ footer .small{color:#AEB6C7;font-size:13px}
     for (var i = 0; i < items.length; i++) dots.appendChild(document.createElement('span'));
     box.after(dots);
     var mark = function(){
-      var n = atEnd() ? items.length - 1 : Math.round(rail.scrollLeft / step());
+      var n = +items[current()].dataset.i;
       [].forEach.call(dots.children, function(s, k){ s.classList.toggle('on', k === n); });
+      box.classList.toggle('static', !scrollable()); dots.hidden = !scrollable();
     };
     var place = function(){
       var img = items[0].querySelector('img');
       if (img && img.offsetHeight) box.style.setProperty('--ay', (img.offsetTop + img.offsetHeight / 2) + 'px');
     };
-    rail.addEventListener('scroll', mark, {passive:true});
+    rail.addEventListener('scroll', function(){ mark(); clearTimeout(timer); timer = setTimeout(settle, 150); }, {passive:true});
     ['pointerdown','touchstart','wheel','keydown'].forEach(function(e){ rail.addEventListener(e, hold, {passive:true}); });
+    rail.addEventListener('touchstart', function(){ touching = true; }, {passive:true});
+    rail.addEventListener('touchend', function(){ touching = false; clearTimeout(timer); timer = setTimeout(settle, 400); }, {passive:true});
+    window.addEventListener('resize', function(){ clearTimeout(timer); timer = setTimeout(settle, 200); });
     box.addEventListener('mouseenter', function(){ hover = true; });
     box.addEventListener('mouseleave', function(){ hover = false; });
     new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.4}).observe(rail);
     window.addEventListener('resize', place);
     [].forEach.call(rail.querySelectorAll('img'), function(im){ im.loading = 'eager'; im.addEventListener('load', place); });
-    place(); mark();
+    place(); mark(); settle();
     if (!calm) setInterval(function(){
       if (visible && !hover && !document.hidden && Date.now() > pausedUntil) go(1);
     }, 3000);

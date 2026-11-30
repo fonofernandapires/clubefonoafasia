@@ -123,6 +123,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dots span{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
 .dots span.on{background:var(--green);transform:scale(1.25)}
 @media (max-width:420px){.mat h3{font-size:17px}.mat p{font-size:13.5px}.mat .works{font-size:13px}}
+/* Celular: Biblioteca com a capa do meio em destaque e metade das vizinhas aparecendo */
+@media (max-width:640px){
+  .rail:not(.inside){grid-auto-columns:48%;gap:12px;padding-inline:0;scroll-padding-inline:0}
+  .rail:not(.inside)>*{scroll-snap-align:center}
+}
 .swipe{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:4px}
 .mat{display:grid;gap:8px;align-content:start}
 .mat .cover{box-shadow:0 12px 26px -14px rgba(38,48,74,.5);border:1px solid var(--line);margin-bottom:6px}
@@ -519,22 +524,30 @@ footer .small{color:#AEB6C7;font-size:13px}
     [].forEach.call(items, function(el, k){ el.dataset.i = k; });
     var step = function(){ return items[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0); };
     var scrollable = function(){ return rail.scrollWidth > rail.clientWidth + 8; };
-    /* qual item está alinhado à esquerda agora */
+    /* no celular a Biblioteca fica centralizada; no computador, alinhada à esquerda */
+    var centered = function(){ return getComputedStyle(items[0]).scrollSnapAlign.indexOf('center') > -1; };
+    var spot = function(r){ return centered() ? r.left + r.width / 2 : r.left; };
+    var target = function(){ var r = rail.getBoundingClientRect(); return centered() ? r.left + r.width / 2 : r.left + (parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0); };
+    /* quantos itens ficam guardados à esquerda do item em destaque */
+    var before = function(){ return centered() && items.length >= 5 ? 2 : 1; };
+    /* qual item está em destaque agora */
     var current = function(){
-      var edge = rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0), best = 0, bd = 1e9;
-      for (var k = 0; k < items.length; k++){ var d = Math.abs(items[k].getBoundingClientRect().left - edge); if (d < bd){ bd = d; best = k; } }
+      var t = target(), best = 0, bd = 1e9;
+      for (var k = 0; k < items.length; k++){ var d = Math.abs(spot(items[k].getBoundingClientRect()) - t); if (d < bd){ bd = d; best = k; } }
       return best;
     };
     /* muda a ordem dos itens sem a pessoa perceber: o item visível fica no mesmo lugar */
-    var keep = function(el, change){ var before = el.getBoundingClientRect().left; change(); rail.scrollLeft += el.getBoundingClientRect().left - before; };
-    /* contínuo: depois de cada passagem, o que saiu pela esquerda vai para o fim da fila */
+    var keep = function(el, change){ var b = el.getBoundingClientRect().left; change(); rail.scrollLeft += el.getBoundingClientRect().left - b; };
+    /* contínuo: depois de cada passagem, o que saiu por um lado vai para o outro lado da fila */
     var settle = function(){
       if (touching || !scrollable()) return;
-      var n = current(), el = items[n];
-      if (n > 1) keep(el, function(){ for (var k = 0; k < n - 1; k++) rail.appendChild(rail.firstElementChild); });
-      else if (n < 1) keep(el, function(){ rail.insertBefore(rail.lastElementChild, rail.firstElementChild); });
+      var n = current(), el = items[n], b = before();
+      if (n > b) keep(el, function(){ for (var k = 0; k < n - b; k++) rail.appendChild(rail.firstElementChild); });
+      else if (n < b) keep(el, function(){ for (var k = 0; k < b - n; k++) rail.insertBefore(rail.lastElementChild, rail.firstElementChild); });
       mark();
     };
+    /* põe um item exatamente no lugar de destaque, sem animação */
+    var align = function(el){ rail.scrollLeft += spot(el.getBoundingClientRect()) - target(); };
     var go = function(d){ if (!scrollable()) return; settle(); rail.scrollBy({left:d * step(), behavior:'smooth'}); };
     var hold = function(){ pausedUntil = Date.now() + 8000; };
     [-1, 1].forEach(function(d){
@@ -567,7 +580,8 @@ footer .small{color:#AEB6C7;font-size:13px}
     new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.4}).observe(rail);
     window.addEventListener('resize', place);
     [].forEach.call(rail.querySelectorAll('img'), function(im){ im.loading = 'eager'; im.addEventListener('load', place); });
-    place(); mark(); settle();
+    place(); mark();
+    if (scrollable()){ align(items[0]); settle(); align(rail.querySelector('[data-i="0"]')); mark(); }
     if (!calm) setInterval(function(){
       if (visible && !hover && !document.hidden && Date.now() > pausedUntil) go(1);
     }, 3000);
